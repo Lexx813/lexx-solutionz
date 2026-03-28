@@ -5,35 +5,70 @@ const NAV_LINKS = ["About", "Services", "Work", "Contact"];
 const SERVICES = [
   {
     number: "01",
-    title: "Web Design",
-    desc: "Pixel-perfect interfaces crafted to captivate users and convert visitors into clients.",
+    title: "Landing Pages",
+    desc: "High-converting, pixel-perfect React landing pages that load fast and turn visitors into clients.",
     icon: "✦",
+    price: "from $300",
   },
   {
     number: "02",
-    title: "Frontend Dev",
-    desc: "Fast, responsive, and accessible React & Next.js applications built to last.",
+    title: "Full-Stack Apps",
+    desc: "End-to-end Next.js + Supabase applications — auth, database, storage, and real-time features included.",
     icon: "⬡",
+    price: "from $1,000",
   },
   {
     number: "03",
-    title: "Backend Systems",
-    desc: "Scalable APIs and server-side solutions engineered for performance and security.",
+    title: "AI Integration",
+    desc: "Smart features powered by the latest AI models — chatbots, content generation, and intelligent automation.",
     icon: "◈",
+    price: "from $800",
   },
   {
     number: "04",
-    title: "Full-Stack Solutions",
-    desc: "End-to-end delivery — from database schema to polished deployment.",
+    title: "Vercel Deployment",
+    desc: "Production-ready deployments with CI/CD, edge functions, and global performance out of the box.",
     icon: "◉",
+    price: "included",
   },
 ];
 
+const PROCESS = [
+  { step: "01", title: "Discovery", desc: "We talk through your idea, goals, and timeline. I ask the right questions so nothing is left to guesswork." },
+  { step: "02", title: "Design & Build", desc: "I move fast, share previews early, and iterate with you. No black-box development — you see progress the whole way." },
+  { step: "03", title: "Launch", desc: "Deploy to Vercel, test everything end-to-end, and hand over the keys. Your site is live and yours." },
+];
+
+const TESTIMONIALS = [
+  {
+    quote: "Luis built our landing page in under a week and it already converts better than our old site. Clean, fast, and exactly what we asked for.",
+    name: "Marcus T.",
+    role: "Founder, E-commerce Brand",
+  },
+  {
+    quote: "The NWT Progress platform was exactly what we envisioned. He nailed the design and the Supabase backend runs without a hitch.",
+    name: "Client",
+    role: "NWT Progress",
+  },
+  {
+    quote: "He integrated an AI assistant into our app and it works flawlessly. Luis communicates well and delivers on time — rare combination.",
+    name: "Sarah K.",
+    role: "CEO, SaaS Startup",
+  },
+];
+
+const STACK = [
+  { name: "React", color: "#61DAFB" },
+  { name: "Next.js", color: "#E8E8E0" },
+  { name: "Supabase", color: "#3ECF8E" },
+  { name: "Vercel", color: "#E8E8E0" },
+  { name: "AI", color: "#FFD84D" },
+];
+
 const PROJECTS = [
-  { title: "E-Commerce Platform", tags: ["React", "Node.js", "MongoDB"], year: "2024" },
-  { title: "SaaS Dashboard", tags: ["Next.js", "Tailwind", "Prisma"], year: "2024" },
-  { title: "Brand Landing Page", tags: ["React", "Framer Motion"], year: "2023" },
-  { title: "REST API Suite", tags: ["Express", "PostgreSQL", "JWT"], year: "2023" },
+  { title: "NWT Progress", url: "https://nwtprogress.com", desc: "Full-stack web platform for tracking regional development and progress initiatives.", tags: ["Next.js", "Supabase", "Vercel"], year: "2025" },
+  { title: "Landing Page", url: null, desc: "High-converting product landing page with animations and lead capture.", tags: ["React", "Vercel"], year: "2025" },
+  { title: "AI-Powered App", url: null, desc: "Full-stack SaaS with AI features, auth, and a real-time Supabase backend.", tags: ["Next.js", "Supabase", "AI"], year: "2024" },
 ];
 
 const useInView = (threshold = 0.15) => {
@@ -125,11 +160,16 @@ export default function App() {
             <span style={styles.heroSub}>web experiences.</span>
           </h1>
           <p style={styles.heroParagraph}>
-            Freelance full-stack developer crafting fast, beautiful, and scalable digital products for ambitious brands and startups.
+            Freelance developer specializing in <strong style={{ color: "#E8E8E0" }}>landing pages</strong> and <strong style={{ color: "#E8E8E0" }}>full-stack apps</strong> — built with React, Next.js, Supabase, and AI. Deployed on Vercel, fast by default.
           </p>
           <div style={styles.heroCtas}>
             <a href="#work" style={styles.btnPrimary}>See My Work</a>
             <a href="#contact" style={styles.btnGhost}>Let's Talk →</a>
+          </div>
+          <div style={styles.stackRow}>
+            {STACK.map((s) => (
+              <span key={s.name} style={{ ...styles.stackBadge, color: s.color }}>{s.name}</span>
+            ))}
           </div>
         </div>
         {/* Decorative orb */}
@@ -152,10 +192,10 @@ export default function App() {
             <div style={styles.aboutRight}>
               <h2 style={styles.sectionTitle}>Turning ideas into<br /><span style={styles.accent}>digital reality.</span></h2>
               <p style={styles.bodyText}>
-                I'm Luis, the developer behind <strong style={{ color: "#FFD84D" }}>Lexx Solutionz</strong>. With a passion for clean code and stunning design, I help businesses build web products that stand out and deliver results.
+                I'm Luis, the developer behind <strong style={{ color: "#FFD84D" }}>Lexx Solutionz</strong>. I build two things really well: <strong style={{ color: "#E8E8E0" }}>landing pages</strong> that convert, and <strong style={{ color: "#E8E8E0" }}>full-stack apps</strong> that scale.
               </p>
               <p style={styles.bodyText}>
-                Whether you need a blazing-fast landing page, a complex SaaS platform, or a custom API — I've got you covered from concept to deployment.
+                My stack is intentional — <strong style={{ color: "#61DAFB" }}>React</strong> & <strong style={{ color: "#E8E8E0" }}>Next.js</strong> for the frontend, <strong style={{ color: "#3ECF8E" }}>Supabase</strong> for the backend, <strong style={{ color: "#E8E8E0" }}>Vercel</strong> for deployment, and <strong style={{ color: "#FFD84D" }}>AI</strong> where it adds real value.
               </p>
               <div style={styles.statsRow}>
                 {[["3+", "Years"], ["30+", "Projects"], ["100%", "Dedication"]].map(([n, l]) => (
@@ -184,6 +224,7 @@ export default function App() {
                 <span style={styles.serviceNumber}>{s.number}</span>
                 <h3 style={styles.serviceTitle}>{s.title}</h3>
                 <p style={styles.serviceDesc}>{s.desc}</p>
+                <span style={styles.servicePrice}>{s.price}</span>
               </div>
             </FadeIn>
           ))}
@@ -199,16 +240,62 @@ export default function App() {
         <div style={styles.projectsGrid}>
           {PROJECTS.map((p, i) => (
             <FadeIn key={p.title} delay={i * 0.1}>
-              <div style={styles.projectCard}>
+              <div
+                style={{ ...styles.projectCard, cursor: p.url ? "pointer" : "default" }}
+                onClick={() => p.url && window.open(p.url, "_blank")}
+              >
                 <div style={styles.projectTop}>
                   <span style={styles.projectYear}>{p.year}</span>
-                  <span style={styles.projectArrow}>↗</span>
+                  {p.url && <span style={styles.projectArrow}>↗</span>}
                 </div>
                 <h3 style={styles.projectTitle}>{p.title}</h3>
+                {p.url && <p style={styles.projectUrl}>{p.url.replace("https://", "")}</p>}
+                <p style={styles.projectDesc}>{p.desc}</p>
                 <div style={styles.projectTags}>
                   {p.tags.map((t) => (
                     <span key={t} style={styles.tag}>{t}</span>
                   ))}
+                </div>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+      </section>
+
+      {/* PROCESS */}
+      <section id="process" style={{ ...styles.section, background: "rgba(255,216,77,0.02)" }}>
+        <FadeIn>
+          <div style={styles.sectionLabel}>// how i work</div>
+          <h2 style={styles.sectionTitle}>Simple <span style={styles.accent}>process.</span></h2>
+        </FadeIn>
+        <div style={styles.processGrid}>
+          {PROCESS.map((p, i) => (
+            <FadeIn key={p.step} delay={i * 0.12}>
+              <div style={styles.processCard}>
+                <span style={styles.processStep}>{p.step}</span>
+                <h3 style={styles.processTitle}>{p.title}</h3>
+                <p style={styles.processDesc}>{p.desc}</p>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section id="testimonials" style={styles.section}>
+        <FadeIn>
+          <div style={styles.sectionLabel}>// testimonials</div>
+          <h2 style={styles.sectionTitle}>What clients <span style={styles.accent}>say.</span></h2>
+        </FadeIn>
+        <div style={styles.testimonialsGrid}>
+          {TESTIMONIALS.map((t, i) => (
+            <FadeIn key={t.name} delay={i * 0.1}>
+              <div style={styles.testimonialCard}>
+                <span style={styles.quoteIcon}>"</span>
+                <p style={styles.quoteText}>{t.quote}</p>
+                <div style={styles.quoteMeta}>
+                  <span style={styles.quoteName}>{t.name}</span>
+                  <span style={styles.quoteRole}>{t.role}</span>
                 </div>
               </div>
             </FadeIn>
@@ -264,7 +351,7 @@ export default function App() {
             <div style={styles.contactInfo}>
               <div style={styles.contactItem}>
                 <span style={styles.contactIcon}>✉</span>
-                <span>luis@lexxsolutionz.dev</span>
+                <span>lexxsolutionz@gmail.com</span>
               </div>
               <div style={styles.contactItem}>
                 <span style={styles.contactIcon}>⬡</span>
@@ -430,6 +517,16 @@ const styles = {
     color: "#aaa", fontSize: 16, lineHeight: 1.8, marginBottom: 20,
   },
 
+  // STACK STRIP
+  stackRow: {
+    display: "flex", gap: 20, flexWrap: "wrap", marginTop: 36, alignItems: "center",
+    animation: "fadeSlideDown 0.8s ease 1s both",
+  },
+  stackBadge: {
+    fontSize: 12, fontWeight: 700, letterSpacing: "0.12em",
+    opacity: 0.7,
+  },
+
   // ABOUT
   aboutGrid: {
     display: "grid", gridTemplateColumns: "1fr 2fr", gap: 64, alignItems: "center",
@@ -472,7 +569,46 @@ const styles = {
     fontSize: 48, fontWeight: 900, color: "rgba(255,216,77,0.06)", lineHeight: 1,
   },
   serviceTitle: { fontSize: 20, fontWeight: 700, margin: "0 0 12px", color: "#E8E8E0" },
-  serviceDesc: { color: "#777", fontSize: 14, lineHeight: 1.7 },
+  serviceDesc: { color: "#777", fontSize: 14, lineHeight: 1.7, marginBottom: 16 },
+  servicePrice: {
+    display: "inline-block", marginTop: 4,
+    color: "#FFD84D", fontSize: 12, fontWeight: 700, letterSpacing: "0.08em",
+    background: "rgba(255,216,77,0.08)", border: "1px solid rgba(255,216,77,0.2)",
+    padding: "4px 10px", borderRadius: 100,
+  },
+
+  // PROCESS
+  processGrid: {
+    display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 32, marginTop: 16,
+  },
+  processCard: {
+    borderLeft: "2px solid rgba(255,216,77,0.2)",
+    paddingLeft: 24, paddingTop: 4,
+  },
+  processStep: {
+    fontSize: 11, color: "#FFD84D", letterSpacing: "0.15em", fontWeight: 700,
+    display: "block", marginBottom: 12,
+  },
+  processTitle: { fontSize: 20, fontWeight: 700, margin: "0 0 12px", color: "#E8E8E0" },
+  processDesc: { color: "#777", fontSize: 14, lineHeight: 1.75, margin: 0 },
+
+  // TESTIMONIALS
+  testimonialsGrid: {
+    display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 24, marginTop: 16,
+  },
+  testimonialCard: {
+    background: "rgba(255,255,255,0.02)",
+    border: "1px solid rgba(255,255,255,0.06)",
+    borderRadius: 12, padding: 32, position: "relative",
+  },
+  quoteIcon: {
+    fontSize: 64, lineHeight: 1, color: "rgba(255,216,77,0.15)",
+    fontFamily: "Georgia, serif", display: "block", marginBottom: -16,
+  },
+  quoteText: { color: "#aaa", fontSize: 15, lineHeight: 1.75, margin: "0 0 24px" },
+  quoteMeta: { display: "flex", flexDirection: "column", gap: 4 },
+  quoteName: { color: "#E8E8E0", fontWeight: 700, fontSize: 14 },
+  quoteRole: { color: "#555", fontSize: 12, letterSpacing: "0.05em" },
 
   // PROJECTS
   projectsGrid: {
@@ -488,7 +624,9 @@ const styles = {
   projectTop: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 },
   projectYear: { fontSize: 11, color: "#555", letterSpacing: "0.1em" },
   projectArrow: { fontSize: 20, color: "#FFD84D" },
-  projectTitle: { fontSize: 20, fontWeight: 700, margin: "0 0 16px", color: "#E8E8E0" },
+  projectTitle: { fontSize: 20, fontWeight: 700, margin: "0 0 6px", color: "#E8E8E0" },
+  projectUrl: { fontSize: 11, color: "#FFD84D", margin: "0 0 10px", letterSpacing: "0.05em" },
+  projectDesc: { fontSize: 13, color: "#666", lineHeight: 1.6, margin: "0 0 16px" },
   projectTags: { display: "flex", flexWrap: "wrap", gap: 8 },
   tag: {
     background: "rgba(255,216,77,0.08)", border: "1px solid rgba(255,216,77,0.15)",
@@ -547,6 +685,7 @@ styleTag.innerHTML = `
     .about-grid { grid-template-columns:1fr !important; }
     .contact-wrap { grid-template-columns:1fr !important; }
     .form-row { flex-direction:column; }
+    .process-grid { grid-template-columns:1fr !important; }
   }
 `;
 document.head.appendChild(styleTag);
